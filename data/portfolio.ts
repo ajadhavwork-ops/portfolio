@@ -57,6 +57,10 @@ export interface CertificationItem {
   issuer: string;
   platform: string;
   date: string;
+  fileUrl: string | null;
+  fileType: "pdf" | "image";
+  verifyUrl?: string;
+  fileNote?: string;
 }
 
 export const PROFILE = {
@@ -524,18 +528,36 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: "Tata Consultancy Services",
     platform: "Forage",
     date: "March 2026",
+    fileUrl: null,
+    fileType: "pdf",
+    fileNote: "Certificate file unavailable (TATAcertificate.pdf is 0 bytes — re-upload needed).",
   },
   {
     title: "Generative AI – Content Creation",
     issuer: "Adobe",
     platform: "Coursera",
     date: "March 2026",
+    fileUrl: "/certificates/Adobe.jpg",
+    fileType: "image",
+    verifyUrl: "https://coursera.org/verify/2I3K3FEMMHFD",
   },
   {
     title: "Claude Code in Action",
     issuer: "Anthropic",
-    platform: "Certification",
+    platform: "Certificate of Completion",
     date: "2026",
+    fileUrl: "/certificates/ClaudeCodeInAction.jpg",
+    fileType: "image",
+    verifyUrl: "https://verify.skilljar.com/c/wc7vmgrchbfz",
+  },
+  {
+    title: "AI Literacy",
+    issuer: "IBM SkillsBuild",
+    platform: "Digital Badge",
+    date: "08 Dec 2026",
+    fileUrl: "/certificates/AILiteracy_Badge20261208-21-hn9elh.pdf",
+    fileType: "pdf",
+    verifyUrl: "https://www.credly.com/go/uR6hon30",
   },
 ];
 
