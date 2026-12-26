@@ -467,7 +467,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "Syntecxhub",
     role: "Backend Development Intern",
     period: "July 2026 – Aug 2026",
-    meta: "Backend Engineering",
+    meta: "",
     highlights: [
       "Built REST APIs using Node.js and Express.js, implementing CRUD operations with MongoDB and Mongoose.",
       "Added input validation and error handling; tested endpoints and responses using Postman.",
@@ -478,7 +478,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "Break the Code",
     role: "Business Development Intern",
     period: "Jan 2024 – Jul 2024",
-    meta: "Paid · Offline – Mumbai",
+    meta: "Paid · Offline · Mumbai",
     highlights: [
       "Pitched social media and performance marketing services to prospective clients daily and converted multiple leads into paying clients.",
       "Learned to communicate and negotiate with clients, strengthening English communication skills through daily client conversations.",
@@ -489,7 +489,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "Aayaan Softtech",
     role: "Web Developer Intern",
     period: "Jan 2024 – Jul 2024",
-    meta: "Remote · Task-based internship",
+    meta: "Remote · Task-based",
     highlights: [
       "Built responsive web page components using HTML, CSS, and JavaScript; tested pages and fixed bugs.",
       "Learned front-end development through assigned tasks, building layouts that adapt to different screen sizes.",
