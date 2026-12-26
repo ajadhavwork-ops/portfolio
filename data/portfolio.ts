@@ -77,7 +77,7 @@ export const PROFILE = {
   linkedinLabel: "linkedin.com/in/aditya-jadhav29",
   instagramUrl: "https://www.instagram.com/heyy.adityaaa.a",
   contactInstagramUrl: "https://www.instagram.com/heyy.adityaaa.a?gwpx=cDlpdmc3enZ6cnlu",
-  instagramLabel: "Instagram profile",
+  instagramLabel: "Instagram",
   resumeUrl: "/AdityaJadhavResume.pdf",
   heroEyebrow: "Aditya Jadhav — B.E. IT, Mumbai University",
   heroHeadlineTop: "Full-stack code.",
