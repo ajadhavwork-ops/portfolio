@@ -22,6 +22,7 @@ export interface ProjectItem {
   overviewPoints: {
     text: string;
     needsConfirmation: boolean;
+    moduleStatus?: "done" | "planned";
   }[];
   screenshotSlots: {
     label: string;
@@ -97,15 +98,15 @@ export const PROJECTS: ProjectItem[] = [
     branchTag: "team · ongoing",
     title: "CloudCost AI",
     subtitle: "FinOps & Cloud Cost Optimization Platform",
-    category: "Full-Stack · Cloud FinOps",
+    category: "Team · Ongoing",
     year: "Ongoing",
     ownershipMode: "team",
-    teamLabel: "Team Project (3 Members)",
-    role: "Contributions: needs confirmation",
+    teamLabel: "Team, Ongoing",
+    role: "Draft · needs confirmation",
     roleNeedsConfirmation: true,
     status: "Ongoing",
     summary:
-      "Full-stack AWS cost-analysis platform retrieving billing data through Cost Explorer and CUR 2.0 (Amazon S3), storing historical cost records in PostgreSQL, and surfacing cost visualizations, anomaly detection, budget alerts, and optimization recommendations.",
+      "Team AWS cost-analysis platform retrieving billing data from Cost Explorer and CUR 2.0 into PostgreSQL, with Spring Boot REST APIs and Next.js/React dashboard components.",
     stack: [
       "Java 25",
       "Spring Boot 4.1",
@@ -117,60 +118,56 @@ export const PROJECTS: ProjectItem[] = [
     ],
     previewLabel: "CloudCost AI — Dashboard & FinOps Overview",
     previewHighlights: [
-      "AWS Cost Explorer & CUR 2.0 ingestion",
-      "EC2, S3, RDS, Lambda resource discovery",
-      "Statistical anomaly detection & PDF reports",
+      "Spring Boot REST APIs for cost data & budget alerts",
+      "Next.js & React cost visualization dashboard",
+      "AWS billing ingestion from Cost Explorer & CUR 2.0",
     ],
-    githubUrl: "https://github.com/ajadhavwork-ops/eduai-student-performance",
+    githubUrl: null,
     liveUrl: null,
     overviewPoints: [
       {
-        text: "Retrieves AWS billing data through Cost Explorer and CUR 2.0 (Amazon S3) and stores historical cost records in PostgreSQL.",
+        text: "Built Spring Boot REST API endpoints for cost data and budget alerts.",
         needsConfirmation: true,
       },
       {
-        text: "Spring Boot REST APIs and Next.js/React dashboard components for cost visualization, budget monitoring, and AWS resource discovery (EC2, S3, RDS, Lambda).",
+        text: "Built Next.js and React dashboard components for cost visualization and AWS resource discovery.",
         needsConfirmation: true,
       },
       {
-        text: "Statistical cost-anomaly detection, rule-based optimization recommendations, budget alerts, and PDF financial reports.",
-        needsConfirmation: true,
-      },
-      {
-        text: "Resume notes evaluation on a live AWS billing dataset flagging 4 cost anomalies and generating 5 optimization recommendations.",
+        text: "Contributed to AWS billing ingestion from Cost Explorer and CUR 2.0 into PostgreSQL.",
         needsConfirmation: true,
       },
     ],
     screenshotSlots: [
       {
         label: "Cost Overview Dashboard",
-        caption: "Placeholder — billing trends and budget monitoring view.",
-      },
-      {
-        label: "Anomaly Detection & Alerts",
-        caption: "Placeholder — flagged anomalies and rule-based recommendations.",
+        caption: "Placeholder — cost visualization and budget alerts view.",
       },
       {
         label: "AWS Resource Discovery",
-        caption: "Placeholder — EC2, S3, RDS, and Lambda inventory view.",
+        caption: "Placeholder — cloud resource discovery view.",
+      },
+      {
+        label: "Billing Ingestion View",
+        caption: "Placeholder — Cost Explorer and CUR 2.0 ingestion into PostgreSQL.",
       },
     ],
   },
   {
     slug: "roadsense",
     index: "02",
-    branchTag: "team · 2026",
+    branchTag: "team · academic project",
     title: "RoadSense",
     subtitle: "IoT Pothole Detection & GPS Tracking System",
-    category: "IoT · Full-Stack",
+    category: "Team · Academic Project",
     year: "2026",
     ownershipMode: "team",
-    teamLabel: "Academic Team Project",
-    role: "Contributions: needs confirmation",
+    teamLabel: "Team, Academic Project",
+    role: "Draft · needs confirmation",
     roleNeedsConfirmation: true,
     status: "Presented to faculty",
     summary:
-      "Working IoT road-monitoring prototype that detects road impacts from accelerometer readings, tags each event with GPS coordinates, stores events in PostgreSQL via authenticated Express.js APIs, and visualizes detections on a live React/Leaflet map dashboard.",
+      "Academic IoT road-monitoring prototype with Express.js REST APIs, device API-key authentication, PostgreSQL storage, and a React/TypeScript live map dashboard.",
     stack: [
       "ESP32",
       "MPU6050",
@@ -184,42 +181,38 @@ export const PROJECTS: ProjectItem[] = [
     ],
     previewLabel: "RoadSense — Live Map & Telemetry View",
     previewHighlights: [
-      "ESP32 + MPU6050 impact detection & GPS",
-      "API-key auth & duplicate-record prevention",
-      "Leaflet map, CSV export & device monitoring",
+      "Express.js REST APIs & device API-key auth",
+      "React & TypeScript live map with CSV export",
+      "Working prototype presented to faculty",
     ],
-    githubUrl: "https://github.com/ajadhavwork-ops/eduai-student-performance",
+    githubUrl: null,
     liveUrl: null,
     overviewPoints: [
       {
-        text: "Working IoT prototype detecting road impacts from accelerometer readings and tagging each event with GPS coordinates.",
+        text: "Built Express.js REST APIs with device API-key authentication and PostgreSQL storage.",
         needsConfirmation: true,
       },
       {
-        text: "Express.js REST APIs with device API-key authentication and PostgreSQL storage for sensor readings and detections, with duplicate-record prevention.",
+        text: "Built the React and TypeScript dashboard with a live map, filterable detections, and CSV export.",
         needsConfirmation: true,
       },
       {
-        text: "React and TypeScript dashboard with a live map, filterable detection events with CSV export, road analytics, and device monitoring.",
-        needsConfirmation: true,
-      },
-      {
-        text: "Working prototype presented to faculty.",
+        text: "Presented the working prototype to faculty.",
         needsConfirmation: true,
       },
     ],
     screenshotSlots: [
       {
-        label: "Live Pothole Map",
-        caption: "Placeholder — Leaflet map with GPS-tagged road impact pins.",
+        label: "Live Map Dashboard",
+        caption: "Placeholder — React and TypeScript live map view.",
       },
       {
-        label: "Detection Events & CSV Export",
-        caption: "Placeholder — filterable table of road impact logs.",
+        label: "Filterable Detections & CSV Export",
+        caption: "Placeholder — filterable detection logs and export controls.",
       },
       {
-        label: "Hardware Prototype",
-        caption: "Placeholder — ESP32, MPU6050, and NEO-6M GPS setup.",
+        label: "Prototype Overview",
+        caption: "Placeholder — working IoT prototype presented to faculty.",
       },
     ],
   },
@@ -260,11 +253,11 @@ export const PROJECTS: ProjectItem[] = [
         needsConfirmation: false,
       },
       {
-        text: "Integrated Mumbai University IT curriculum subject selection so performance analysis reflects actual semester subjects.",
+        text: "Integrated Mumbai University IT curriculum subject selection.",
         needsConfirmation: false,
       },
       {
-        text: "Implemented KMeans clustering (3 clusters) to group students by academic patterns, plus rule-based career recommendations and study plans.",
+        text: "Implemented KMeans clustering (3 clusters) and rule-based career recommendations and study plans.",
         needsConfirmation: false,
       },
     ],
@@ -286,18 +279,18 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "lifepulse",
     index: "04",
-    branchTag: "team · 2025",
+    branchTag: "team · academic project",
     title: "LifePulse",
     subtitle: "Smart Health Monitoring System",
-    category: "Computer Vision · Flask",
+    category: "Team · Academic Project",
     year: "2025",
     ownershipMode: "team",
-    teamLabel: "Team Project (3 Members)",
-    role: "Contributions: needs confirmation",
+    teamLabel: "Team, Academic Project",
+    role: "Draft · needs confirmation",
     roleNeedsConfirmation: true,
     status: "Completed",
     summary:
-      "Computer-vision health monitoring system using OpenCV and MediaPipe for posture detection, eye-care reminders, and ear-care volume alerts, backed by Flask routes and SQLite session reporting.",
+      "Academic computer-vision health monitoring system using OpenCV and MediaPipe for posture detection and eye-care reminders, integrated with Flask routes and SQLite session reports.",
     stack: [
       "Python",
       "Flask",
@@ -313,37 +306,33 @@ export const PROJECTS: ProjectItem[] = [
     previewLabel: "LifePulse — Computer Vision & Alerts",
     previewHighlights: [
       "OpenCV & MediaPipe posture detection",
-      "Eye-care reminders & Pycaw volume alerts",
+      "Eye-care reminders & Python modules",
       "Flask routes with SQLite session reports",
     ],
-    githubUrl: "https://github.com/ajadhavwork-ops/eduai-student-performance",
+    githubUrl: null,
     liveUrl: null,
     overviewPoints: [
       {
-        text: "Computer-vision health monitoring system for posture detection, eye-care reminders, and ear-care volume alerts using OpenCV and MediaPipe.",
+        text: "Built computer-vision posture detection and eye-care reminders using OpenCV and MediaPipe.",
         needsConfirmation: true,
       },
       {
-        text: "Geometric posture classification, real-time Pygame audio alerts, and Windows system-volume monitoring with Pycaw.",
-        needsConfirmation: true,
-      },
-      {
-        text: "Independent Python modules integrated with Flask routes and SQLite session storage for a report page.",
+        text: "Integrated the Python modules with Flask routes and stored session reports in SQLite.",
         needsConfirmation: true,
       },
     ],
     screenshotSlots: [
       {
         label: "Posture & Eye-Care Monitor",
-        caption: "Placeholder — live MediaPipe/OpenCV tracking interface.",
+        caption: "Placeholder — OpenCV and MediaPipe posture detection view.",
       },
       {
-        label: "Ear-Care Volume Alert",
-        caption: "Placeholder — Windows system-volume monitoring alert view.",
+        label: "Flask Route Integration",
+        caption: "Placeholder — Python modules wired into Flask routes.",
       },
       {
-        label: "Session Report Page",
-        caption: "Placeholder — Flask + SQLite session summary view.",
+        label: "SQLite Session Report",
+        caption: "Placeholder — stored session reports view.",
       },
     ],
   },
@@ -352,8 +341,8 @@ export const PROJECTS: ProjectItem[] = [
     index: "05",
     branchTag: "personal · in progress",
     title: "VivaMate AI",
-    subtitle: "AI-Assisted Project Explorer & Viva Preparation",
-    category: "Personal Project · AI",
+    subtitle: "AI-Powered VS Code Extension for Codebase & Viva Prep",
+    category: "Personal Project · In progress",
     year: "In progress",
     ownershipMode: "solo",
     teamLabel: "Personal Project",
@@ -361,9 +350,9 @@ export const PROJECTS: ProjectItem[] = [
     roleNeedsConfirmation: false,
     status: "In progress",
     summary:
-      "Personal project built to help explore projects, ask questions with an AI assistant, and prepare for vivas. Completed modules include Project Explorer, AI Project Assistant, and Viva Preparation, with AI Mock Viva and Learning Analytics planned.",
+      "An AI-powered VS Code extension that helps students understand their codebase and prepare for project presentations and vivas.",
     stack: [],
-    previewLabel: "VivaMate AI — Explorer & Viva Prep Workspace",
+    previewLabel: "VivaMate AI — VS Code Extension Workspace",
     previewHighlights: [
       "Done: Project Explorer & AI Project Assistant",
       "Done: Viva Preparation module",
@@ -373,24 +362,29 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: null,
     overviewPoints: [
       {
-        text: "Done: Project Explorer module.",
+        text: "Project Explorer",
         needsConfirmation: false,
+        moduleStatus: "done",
       },
       {
-        text: "Done: AI Project Assistant module.",
+        text: "AI Project Assistant",
         needsConfirmation: false,
+        moduleStatus: "done",
       },
       {
-        text: "Done: Viva Preparation module.",
+        text: "Viva Preparation",
         needsConfirmation: false,
+        moduleStatus: "done",
       },
       {
-        text: "Planned: AI Mock Viva.",
+        text: "AI Mock Viva",
         needsConfirmation: false,
+        moduleStatus: "planned",
       },
       {
-        text: "Planned: Learning Analytics.",
+        text: "Learning Analytics",
         needsConfirmation: false,
+        moduleStatus: "planned",
       },
     ],
     screenshotSlots: [
