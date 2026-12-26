@@ -419,8 +419,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     index: "03",
-    title: "AI, ML & Computer Vision",
-    description: "Applied supervised/unsupervised modeling, data analysis, and vision tooling.",
+    title: "AI/ML & Computer Vision",
+    description: "Models, data analysis libraries, and computer-vision tools from the resume.",
     items: [
       "Random Forest",
       "Decision Tree",
