@@ -70,6 +70,8 @@ export const PROFILE = {
   githubLabel: "github.com/ajadhavwork-ops",
   linkedinUrl: "https://linkedin.com/in/aditya-jadhav29",
   linkedinLabel: "linkedin.com/in/aditya-jadhav29",
+  instagramUrl: "https://www.instagram.com/heyy.adityaaa.a",
+  instagramLabel: "Instagram profile",
   resumeUrl: "/AdityaJadhavResume.pdf",
   heroEyebrow: "Aditya Jadhav — B.E. IT, Mumbai University",
   heroHeadlineTop: "Full-stack code.",
@@ -119,7 +121,7 @@ export const PROJECTS: ProjectItem[] = [
       "EC2, S3, RDS, Lambda resource discovery",
       "Statistical anomaly detection & PDF reports",
     ],
-    githubUrl: null,
+    githubUrl: "https://github.com/ajadhavwork-ops/eduai-student-performance",
     liveUrl: null,
     overviewPoints: [
       {
@@ -186,7 +188,7 @@ export const PROJECTS: ProjectItem[] = [
       "API-key auth & duplicate-record prevention",
       "Leaflet map, CSV export & device monitoring",
     ],
-    githubUrl: null,
+    githubUrl: "https://github.com/ajadhavwork-ops/eduai-student-performance",
     liveUrl: null,
     overviewPoints: [
       {
@@ -250,7 +252,7 @@ export const PROJECTS: ProjectItem[] = [
       "Mumbai University IT subject selector",
       "KMeans (3 clusters) & study guidance",
     ],
-    githubUrl: null,
+    githubUrl: "https://github.com/ajadhavwork-ops/eduai-student-performance",
     liveUrl: null,
     overviewPoints: [
       {
@@ -314,7 +316,7 @@ export const PROJECTS: ProjectItem[] = [
       "Eye-care reminders & Pycaw volume alerts",
       "Flask routes with SQLite session reports",
     ],
-    githubUrl: null,
+    githubUrl: "https://github.com/ajadhavwork-ops/eduai-student-performance",
     liveUrl: null,
     overviewPoints: [
       {
@@ -342,6 +344,67 @@ export const PROJECTS: ProjectItem[] = [
       {
         label: "Session Report Page",
         caption: "Placeholder — Flask + SQLite session summary view.",
+      },
+    ],
+  },
+  {
+    slug: "vivamate-ai",
+    index: "05",
+    branchTag: "personal · in progress",
+    title: "VivaMate AI",
+    subtitle: "AI-Assisted Project Explorer & Viva Preparation",
+    category: "Personal Project · AI",
+    year: "In progress",
+    ownershipMode: "solo",
+    teamLabel: "Personal Project",
+    role: "Personal Project · In progress",
+    roleNeedsConfirmation: false,
+    status: "In progress",
+    summary:
+      "Personal project built to help explore projects, ask questions with an AI assistant, and prepare for vivas. Completed modules include Project Explorer, AI Project Assistant, and Viva Preparation, with AI Mock Viva and Learning Analytics planned.",
+    stack: [],
+    previewLabel: "VivaMate AI — Explorer & Viva Prep Workspace",
+    previewHighlights: [
+      "Done: Project Explorer & AI Project Assistant",
+      "Done: Viva Preparation module",
+      "Planned: AI Mock Viva & Learning Analytics",
+    ],
+    githubUrl: "https://github.com/ajadhavwork-ops/VivaMate-AI",
+    liveUrl: null,
+    overviewPoints: [
+      {
+        text: "Done: Project Explorer module.",
+        needsConfirmation: false,
+      },
+      {
+        text: "Done: AI Project Assistant module.",
+        needsConfirmation: false,
+      },
+      {
+        text: "Done: Viva Preparation module.",
+        needsConfirmation: false,
+      },
+      {
+        text: "Planned: AI Mock Viva.",
+        needsConfirmation: false,
+      },
+      {
+        text: "Planned: Learning Analytics.",
+        needsConfirmation: false,
+      },
+    ],
+    screenshotSlots: [
+      {
+        label: "Project Explorer",
+        caption: "Placeholder — completed Project Explorer module.",
+      },
+      {
+        label: "AI Project Assistant",
+        caption: "Placeholder — completed AI Project Assistant interface.",
+      },
+      {
+        label: "Viva Preparation",
+        caption: "Placeholder — completed Viva Preparation workspace.",
       },
     ],
   },

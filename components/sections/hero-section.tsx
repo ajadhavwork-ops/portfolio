@@ -37,6 +37,25 @@ function LinkedInIcon() {
   );
 }
 
+function InstagramIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 shrink-0"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
@@ -157,6 +176,17 @@ export function HeroSection() {
                 <LinkedInIcon />
                 <span>LinkedIn</span>
               </a>
+
+              <a
+                href={PROFILE.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={PROFILE.instagramLabel}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)]/90 px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-lime-border)] hover:text-[var(--accent-lime)]"
+              >
+                <InstagramIcon />
+                <span>{PROFILE.instagramLabel}</span>
+              </a>
             </div>
           </motion.div>
         </div>
@@ -197,7 +227,7 @@ export function HeroSection() {
                   </span>
                 ) : (
                   <span className="rounded-full border border-[var(--accent-lime-border)] bg-[var(--accent-lime-dim)] px-2.5 py-0.5 text-[var(--accent-lime)]">
-                    Solo Project
+                    {activeProject.role}
                   </span>
                 )}
               </div>
@@ -247,17 +277,25 @@ export function HeroSection() {
                   </ul>
 
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    {activeProject.stack.slice(0, 6).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {activeProject.stack.length > 6 && (
-                      <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-1 font-mono text-[11px] text-[var(--text-muted)]">
-                        +{activeProject.stack.length - 6}
+                    {activeProject.stack.length > 0 ? (
+                      <>
+                        {activeProject.stack.slice(0, 6).map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {activeProject.stack.length > 6 && (
+                          <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-1 font-mono text-[11px] text-[var(--text-muted)]">
+                            +{activeProject.stack.length - 6}
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)]">
+                        Stack details pending
                       </span>
                     )}
                   </div>
@@ -333,70 +371,72 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Scrubber rail */}
-            <div className="relative pt-3">
-              {/* Background line inset to dot centers */}
-              <div
-                aria-hidden="true"
-                className="absolute left-[7px] right-[7px] top-[18px] h-[2px] rounded-full bg-white/15"
-              >
-                {/* Active progress line */}
+            {/* Scrubber rail — horizontally scrollable on narrow phones to prevent label collisions */}
+            <div className="-mx-2 overflow-x-auto px-2 pb-1">
+              <div className="relative min-w-[460px] pt-3 sm:min-w-0">
+                {/* Background line inset to dot centers */}
                 <div
-                  style={{ width: `${progressPercent}%` }}
-                  className="h-full rounded-full bg-[var(--accent-lime)] transition-[width] duration-300"
-                />
-              </div>
+                  aria-hidden="true"
+                  className="absolute left-[7px] right-[7px] top-[18px] h-[2px] rounded-full bg-white/15"
+                >
+                  {/* Active progress line */}
+                  <div
+                    style={{ width: `${progressPercent}%` }}
+                    className="h-full rounded-full bg-[var(--accent-lime)] transition-[width] duration-300"
+                  />
+                </div>
 
-              <div
-                role="tablist"
-                aria-label="Featured projects preview switcher"
-                className="relative flex items-start justify-between gap-2"
-              >
-                {PROJECTS.map((project, index) => {
-                  const isActive = index === activeIndex;
-                  const isPassed = index <= activeIndex;
+                <div
+                  role="tablist"
+                  aria-label="Featured projects preview switcher"
+                  className="relative flex items-start justify-between gap-3"
+                >
+                  {PROJECTS.map((project, index) => {
+                    const isActive = index === activeIndex;
+                    const isPassed = index <= activeIndex;
 
-                  return (
-                    <button
-                      key={project.slug}
-                      id={`hero-project-tab-${index}`}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-controls={`hero-project-panel-${index}`}
-                      tabIndex={isActive ? 0 : -1}
-                      onClick={() => setActiveIndex(index)}
-                      onKeyDown={(event) => handleTabKeyDown(event, index)}
-                      className={`group flex flex-col gap-2.5 focus-visible:rounded-md ${
-                        index === 0
-                          ? "items-start text-left"
-                          : index === PROJECTS.length - 1
-                            ? "items-end text-right"
-                            : "items-center text-center"
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`relative flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 transition-transform ${
-                          isActive
-                            ? "scale-125 border-[var(--accent-lime)] bg-[var(--accent-lime)] ring-4 ring-[var(--accent-lime)]/20"
-                            : isPassed
-                              ? "border-[var(--accent-lime)] bg-[var(--accent-lime)]"
-                              : "border-white/35 bg-[var(--bg-void)] group-hover:border-[var(--accent-lime)]"
-                        }`}
-                      />
-                      <span
-                        className={`font-mono text-[10px] leading-tight transition-colors sm:text-xs ${
-                          isActive
-                            ? "font-semibold text-[var(--accent-lime)]"
-                            : "text-[var(--text-muted)] group-hover:text-[var(--text-primary)]"
+                    return (
+                      <button
+                        key={project.slug}
+                        id={`hero-project-tab-${index}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-controls={`hero-project-panel-${index}`}
+                        tabIndex={isActive ? 0 : -1}
+                        onClick={() => setActiveIndex(index)}
+                        onKeyDown={(event) => handleTabKeyDown(event, index)}
+                        className={`group flex shrink-0 flex-col gap-2.5 whitespace-nowrap focus-visible:rounded-md ${
+                          index === 0
+                            ? "items-start text-left"
+                            : index === PROJECTS.length - 1
+                              ? "items-end text-right"
+                              : "items-center text-center"
                         }`}
                       >
-                        {project.title}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span
+                          aria-hidden="true"
+                          className={`relative flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 transition-transform ${
+                            isActive
+                              ? "scale-125 border-[var(--accent-lime)] bg-[var(--accent-lime)] ring-4 ring-[var(--accent-lime)]/20"
+                              : isPassed
+                                ? "border-[var(--accent-lime)] bg-[var(--accent-lime)]"
+                                : "border-white/35 bg-[var(--bg-void)] group-hover:border-[var(--accent-lime)]"
+                          }`}
+                        />
+                        <span
+                          className={`font-mono text-[11px] leading-tight transition-colors sm:text-xs ${
+                            isActive
+                              ? "font-semibold text-[var(--accent-lime)]"
+                              : "text-[var(--text-muted)] group-hover:text-[var(--text-primary)]"
+                          }`}
+                        >
+                          {project.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
