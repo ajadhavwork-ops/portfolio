@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local extracted assets and private content
+public/projects/*_extracted/
+public/projects/contact_sheet*
+content/
