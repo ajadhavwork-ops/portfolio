@@ -528,9 +528,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: "Tata Consultancy Services",
     platform: "Forage",
     date: "March 2026",
-    fileUrl: null,
-    fileType: "pdf",
-    fileNote: "Certificate file unavailable (TATAcertificate.pdf is 0 bytes — re-upload needed).",
+    fileUrl: "/certificates/TATAcertificate.jpg",
+    fileType: "image",
   },
   {
     title: "Generative AI – Content Creation",
