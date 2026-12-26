@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Globe, MapPin, Trophy, UserRound } from "lucide-react";
+import { Globe, MapPin, Trophy } from "lucide-react";
 import { EXTRACURRICULAR, LANGUAGES, PROFILE } from "@/data/portfolio";
 
 const ABOUT_FACTS = [
@@ -48,67 +49,55 @@ export function AboutSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Portrait placeholder column */}
+          {/* Portrait column */}
           <motion.div {...reveal} className="lg:col-span-5">
             <div className="mx-auto max-w-sm lg:mx-0 lg:max-w-none">
-              <div
-                role="img"
-                aria-label="Portrait placeholder for Aditya Jadhav"
-                className="bg-arch-grid relative flex aspect-square w-full flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-void)] p-5 sm:aspect-[4/5] sm:p-6"
-              >
+              <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-void)] sm:aspect-[4/5]">
+                <Image
+                  src="/profile.png"
+                  alt="Portrait of Aditya Jadhav"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 384px, 42vw"
+                  className="object-cover object-top"
+                  priority
+                />
+
+                {/* Subtle bottom gradient for caption readability */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[var(--bg-void)]/90 via-[var(--bg-void)]/45 to-transparent"
+                />
+
                 {/* Corner registration ticks */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l border-t border-[var(--accent-lime)]/60"
+                  className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l border-t border-[var(--accent-lime)]/70"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r border-t border-[var(--accent-lime)]/60"
+                  className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r border-t border-[var(--accent-lime)]/70"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[var(--accent-lime)]/60"
+                  className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-[var(--accent-lime)]/70"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[var(--accent-lime)]/60"
+                  className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-[var(--accent-lime)]/70"
                 />
-
-                {/* Top placeholder badge */}
-                <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1 uppercase tracking-wider text-[var(--text-secondary)]">
-                    <UserRound
-                      className="h-3 w-3 text-[var(--accent-lime)]"
-                      aria-hidden="true"
-                    />
-                    Portrait placeholder
-                  </span>
-                  <span className="text-[var(--text-muted)]">AJ</span>
-                </div>
-
-                {/* Centered architectural monogram */}
-                <div
-                  aria-hidden="true"
-                  className="my-auto flex flex-col items-center justify-center gap-3 py-6"
-                >
-                  <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[var(--accent-lime-border)] bg-[var(--accent-lime-dim)] sm:h-32 sm:w-32">
-                    <span className="font-mono text-4xl font-bold tracking-tighter text-[var(--accent-lime)] sm:text-5xl">
-                      AJ
-                    </span>
-                  </div>
-                  <div className="h-px w-16 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                </div>
 
                 {/* Bottom location caption */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3.5 font-mono text-[11px] text-[var(--text-muted)]">
-                  <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
+                <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 px-5 pb-4 pt-3 font-mono text-[11px] sm:px-6 sm:pb-5">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
                     <MapPin
                       className="h-3 w-3 shrink-0 text-[var(--accent-lime)]"
                       aria-hidden="true"
                     />
                     {PROFILE.location}
                   </span>
-                  <span>B.E. IT · 2024–2027</span>
+                  <span className="text-[var(--text-secondary)]">
+                    B.E. IT · 2024–2027
+                  </span>
                 </div>
               </div>
             </div>
