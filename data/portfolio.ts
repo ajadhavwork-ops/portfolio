@@ -502,19 +502,19 @@ export const EDUCATION: EducationItem[] = [
     institution: "A.C. Patil College of Engineering, Kharghar, Navi Mumbai (Mumbai University)",
     degree: "B.E. Information Technology",
     period: "2024 – 2027",
-    detail: "CGPA: 8.05 · No Active Backlogs",
+    detail: "CGPA 8.05 · No Active Backlogs",
   },
   {
     institution: "Government Polytechnic Mumbai",
     degree: "Diploma in Information Technology",
     period: "2021 – 2023",
-    detail: "Percentage: 86.08%",
+    detail: "86.08%",
   },
   {
-    institution: "KDBJ Vidyalay, Patan, Satara (SSC)",
-    degree: "Maharashtra State Board",
+    institution: "KDBJ Vidyalay, Patan, Satara",
+    degree: "SSC (Maharashtra State Board)",
     period: "2020 – 2021",
-    detail: "Percentage: 91.20%",
+    detail: "91.20%",
   },
 ];
 
