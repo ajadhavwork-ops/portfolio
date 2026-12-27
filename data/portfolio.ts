@@ -137,9 +137,9 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: null,
     liveUrl: null,
     coverImage: {
-      src: "/projects/cloudcost-cover.png",
-      alt: "CloudCost AI overview poster highlighting AWS cost monitoring, budget management, anomaly detection, and optimization recommendations",
-      fit: "contain",
+      src: "/projects/cloudcost-cover-landscape.png",
+      alt: "CloudCost AI optimization dashboard showing cost monitoring and optimization insights",
+      fit: "cover",
     },
     overviewPoints: [
       {

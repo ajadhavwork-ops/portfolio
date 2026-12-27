@@ -29,7 +29,11 @@ export function ProjectCard({ project, featuredWide = false }: ProjectCardProps)
           <Link
             href={`/projects/${project.slug}`}
             aria-label={`Open ${project.title} case study`}
-            className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[#eef4fb] transition-colors group-hover:border-[var(--accent-lime-border)] md:h-full md:min-h-[200px]"
+            className={`relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-strong)] transition-colors group-hover:border-[var(--accent-lime-border)] ${
+              project.coverImage.fit === "contain"
+                ? "bg-[#eef4fb]"
+                : "bg-[var(--bg-surface)]"
+            }`}
           >
             <Image
               src={project.coverImage.src}
@@ -44,7 +48,7 @@ export function ProjectCard({ project, featuredWide = false }: ProjectCardProps)
               className={
                 project.coverImage.fit === "contain"
                   ? "object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
-                  : "object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                  : "object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
               }
             />
           </Link>

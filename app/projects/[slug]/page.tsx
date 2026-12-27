@@ -172,7 +172,13 @@ export default async function ProjectCaseStudyPage({
           {/* Hero cover image or placeholder screenshot frame */}
           <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-6">
             {project.coverImage ? (
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[#eef4fb] sm:aspect-[16/10] sm:max-h-[600px]">
+              <div
+                className={`relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] ${
+                  project.coverImage.fit === "contain"
+                    ? "bg-[#eef4fb]"
+                    : "bg-[var(--bg-void)]"
+                }`}
+              >
                 <Image
                   src={project.coverImage.src}
                   alt={project.coverImage.alt}
@@ -183,7 +189,7 @@ export default async function ProjectCaseStudyPage({
                   className={
                     project.coverImage.fit === "contain"
                       ? "object-contain p-2 sm:p-4"
-                      : "object-cover object-top"
+                      : "object-cover object-center"
                   }
                 />
               </div>
