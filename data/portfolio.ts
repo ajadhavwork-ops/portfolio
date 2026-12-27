@@ -23,6 +23,7 @@ export interface ProjectItem {
     src: string;
     alt: string;
     fit?: "contain" | "cover";
+    aspectRatio?: string;
   };
   overviewPoints: {
     text: string;
@@ -344,6 +345,12 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: null,
     liveUrl: null,
+    coverImage: {
+      src: "/projects/lifepulse-main.png",
+      alt: "LifePulse overview poster highlighting posture monitoring, eye care, ear care, and real-time health alerts",
+      fit: "cover",
+      aspectRatio: "1536 / 1024",
+    },
     overviewPoints: [
       {
         text: "Built computer-vision posture detection and eye-care reminders using OpenCV and MediaPipe.",
@@ -356,16 +363,28 @@ export const PROJECTS: ProjectItem[] = [
     ],
     screenshotSlots: [
       {
-        label: "Posture & Eye-Care Monitor",
-        caption: "Placeholder — OpenCV and MediaPipe posture detection view.",
+        label: "Homepage View",
+        caption: "LifePulse landing page introducing posture, eye-care, and ear-care video analytics.",
+        src: "/projects/lifepulse-home.png",
+        alt: "LifePulse homepage introducing posture, eye care, and ear care assessment using video analytics",
       },
       {
-        label: "Flask Route Integration",
-        caption: "Placeholder — Python modules wired into Flask routes.",
+        label: "Eye-Care Reminder View",
+        caption: "Live OpenCV eye fatigue and distance monitoring window with blink tracking.",
+        src: "/projects/lifepulse-eyecare.png",
+        alt: "LifePulse eye-care screen with an active eye fatigue and distance monitor tracking blinks",
       },
       {
-        label: "SQLite Session Report",
-        caption: "Placeholder — stored session reports view.",
+        label: "Ear-Care Volume Alert View",
+        caption: "Ear-care controls for high-volume notifications and timed hearing-break reminders.",
+        src: "/projects/lifepulse-earcare.png",
+        alt: "LifePulse ear-care screen showing high-volume notification and reminder controls",
+      },
+      {
+        label: "Posture Control View",
+        caption: "Live posture detection window using facial and shoulder landmarks to show posture status.",
+        src: "/projects/lifepulse-posture.png",
+        alt: "LifePulse posture control screen showing detected posture status",
       },
     ],
   },

@@ -173,7 +173,14 @@ export default async function ProjectCaseStudyPage({
           <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-6">
             {project.coverImage ? (
               <div
-                className={`relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] ${
+                style={
+                  project.coverImage.aspectRatio
+                    ? { aspectRatio: project.coverImage.aspectRatio }
+                    : undefined
+                }
+                className={`relative w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] ${
+                  project.coverImage.aspectRatio ? "" : "aspect-[16/9]"
+                } ${
                   project.coverImage.fit === "contain"
                     ? "bg-[#eef4fb]"
                     : "bg-[var(--bg-void)]"
@@ -387,7 +394,7 @@ export default async function ProjectCaseStudyPage({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open full-size screenshot: ${slot.label}`}
-                    className="group relative block aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                    className="group relative block aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]"
                   >
                     <Image
                       src={slot.src}
