@@ -24,6 +24,7 @@ export interface ProjectItem {
     alt: string;
     fit?: "contain" | "cover";
     aspectRatio?: string;
+    quality?: number;
   };
   overviewPoints: {
     text: string;
@@ -35,6 +36,7 @@ export interface ProjectItem {
     caption: string;
     src?: string;
     alt?: string;
+    quality?: number;
   }[];
 }
 
@@ -221,6 +223,13 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: null,
     liveUrl: null,
+    coverImage: {
+      src: "/projects/roadsense-main.png",
+      alt: "RoadSense overview graphic illustrating ESP32, MPU6050, GPS pothole detection, cloud storage, and dashboard alerts",
+      fit: "cover",
+      aspectRatio: "1672 / 941",
+      quality: 90,
+    },
     overviewPoints: [
       {
         text: "Built Express.js REST APIs with device API-key authentication and PostgreSQL storage.",
@@ -237,16 +246,25 @@ export const PROJECTS: ProjectItem[] = [
     ],
     screenshotSlots: [
       {
-        label: "Live Map Dashboard",
-        caption: "Placeholder — React and TypeScript live map view.",
+        label: "IoT Prototype View",
+        caption: "ESP32 Wi-Fi car prototype paired with its browser-based directional control interface.",
+        src: "/projects/roadsense-prototype.png",
+        alt: "RoadSense IoT prototype car wired with an ESP32 next to a laptop displaying the Wi-Fi control interface",
+        quality: 90,
       },
       {
-        label: "Filterable Detections & CSV Export",
-        caption: "Placeholder — filterable detection logs and export controls.",
+        label: "Detection Events View",
+        caption: "Realtime detection events table with severity filter, date filter, and CSV export control.",
+        src: "/projects/roadsense-detection.jpeg",
+        alt: "RoadSense detection events view listing recorded road-impact events with filter and CSV export controls",
+        quality: 90,
       },
       {
-        label: "Prototype Overview",
-        caption: "Placeholder — working IoT prototype presented to faculty.",
+        label: "Road Analytics View",
+        caption: "Road analytics screen showing report counts, temporal trend chart, and severity breakdown.",
+        src: "/projects/roadsense-analytics.jpeg",
+        alt: "RoadSense road analytics dashboard displaying report counts, temporal pattern chart, and severity mix",
+        quality: 90,
       },
     ],
   },

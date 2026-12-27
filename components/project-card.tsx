@@ -51,7 +51,7 @@ export function ProjectCard({ project, featuredWide = false }: ProjectCardProps)
                   ? "(max-width: 768px) 100vw, 40vw"
                   : "(max-width: 768px) 100vw, 50vw"
               }
-              quality={75}
+              quality={project.coverImage.quality ?? 75}
               className={
                 project.coverImage.fit === "contain"
                   ? "object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"

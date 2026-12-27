@@ -191,7 +191,7 @@ export default async function ProjectCaseStudyPage({
                   alt={project.coverImage.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1152px) 92vw, 1080px"
-                  quality={75}
+                  quality={project.coverImage.quality ?? 75}
                   priority
                   className={
                     project.coverImage.fit === "contain"
@@ -405,7 +405,7 @@ export default async function ProjectCaseStudyPage({
                           ? "(max-width: 768px) 100vw, 50vw"
                           : "(max-width: 768px) 100vw, 33vw"
                       }
-                      quality={75}
+                      quality={slot.quality ?? 75}
                       className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </a>
