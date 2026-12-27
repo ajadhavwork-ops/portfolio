@@ -19,6 +19,11 @@ export interface ProjectItem {
   previewHighlights: string[];
   githubUrl: string | null;
   liveUrl: string | null;
+  coverImage?: {
+    src: string;
+    alt: string;
+    fit?: "contain" | "cover";
+  };
   overviewPoints: {
     text: string;
     needsConfirmation: boolean;
@@ -27,6 +32,8 @@ export interface ProjectItem {
   screenshotSlots: {
     label: string;
     caption: string;
+    src?: string;
+    alt?: string;
   }[];
 }
 
@@ -129,6 +136,11 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: null,
     liveUrl: null,
+    coverImage: {
+      src: "/projects/cloudcost-cover.png",
+      alt: "CloudCost AI overview poster highlighting AWS cost monitoring, budget management, anomaly detection, and optimization recommendations",
+      fit: "contain",
+    },
     overviewPoints: [
       {
         text: "Built Spring Boot REST API endpoints for cost data and budget alerts.",
@@ -145,16 +157,32 @@ export const PROJECTS: ProjectItem[] = [
     ],
     screenshotSlots: [
       {
-        label: "Cost Overview Dashboard",
-        caption: "Placeholder — cost visualization and budget alerts view.",
+        label: "Dashboard Integration View",
+        caption:
+          "CUR 2.0 and AWS Cost Explorer billing integration view with service and regional breakdowns.",
+        src: "/projects/cloudcost-dashboard.png",
+        alt: "CloudCost AI dashboard showing integrated AWS cost data across services and regions",
       },
       {
-        label: "AWS Resource Discovery",
-        caption: "Placeholder — cloud resource discovery view.",
+        label: "Cost Analytics View",
+        caption:
+          "Monthly cost breakdown chart and itemized spend by AWS service.",
+        src: "/projects/cloudcost-analytics.png",
+        alt: "CloudCost AI cost analytics page displaying monthly spend breakdown and cost by AWS service",
       },
       {
-        label: "Billing Ingestion View",
-        caption: "Placeholder — Cost Explorer and CUR 2.0 ingestion into PostgreSQL.",
+        label: "AWS Resource Discovery View",
+        caption:
+          "Live AWS resource discovery inventory across compute, storage, network, and serverless categories.",
+        src: "/projects/cloudcost-aws-resources.png",
+        alt: "CloudCost AI AWS resource discovery inventory listing cloud resource categories and tables",
+      },
+      {
+        label: "FinOps Report View",
+        caption:
+          "Monthly FinOps reporting view with service breakdown, top cost drivers, and PDF export control.",
+        src: "/projects/cloudcost-finops-report.png",
+        alt: "CloudCost AI AWS FinOps report showing service breakdown, top cost drivers, and PDF export option",
       },
     ],
   },

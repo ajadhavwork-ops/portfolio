@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ImageIcon } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
@@ -16,7 +17,7 @@ export function ProjectCard({ project, featuredWide = false }: ProjectCardProps)
         featuredWide ? "md:col-span-2 md:grid md:grid-cols-12" : ""
       }`}
     >
-      {/* Placeholder screenshot frame */}
+      {/* Cover screenshot or placeholder frame */}
       <div
         className={`relative border-b border-[var(--border-hairline)] bg-[var(--bg-void)] p-4 sm:p-5 ${
           featuredWide
@@ -24,50 +25,75 @@ export function ProjectCard({ project, featuredWide = false }: ProjectCardProps)
             : ""
         }`}
       >
-        <Link
-          href={`/projects/${project.slug}`}
-          aria-label={`Open ${project.title} case study`}
-          className="bg-arch-grid relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-dashed border-[var(--border-strong)] p-4 transition-colors group-hover:border-[var(--accent-lime-border)] md:h-full md:min-h-[200px]"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
-              <ImageIcon
-                className="h-3 w-3 shrink-0 text-[var(--accent-lime)]"
-                aria-hidden="true"
-              />
-              Screenshot placeholder
-            </span>
-            <span className="font-mono text-[11px] text-[var(--text-muted)]">
-              {project.index}
-            </span>
-          </div>
-
-          {/* Original minimalist wireframe geometry */}
-          <div
-            aria-hidden="true"
-            className="my-auto grid grid-cols-3 gap-2 py-4"
+        {project.coverImage ? (
+          <Link
+            href={`/projects/${project.slug}`}
+            aria-label={`Open ${project.title} case study`}
+            className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[#eef4fb] transition-colors group-hover:border-[var(--accent-lime-border)] md:h-full md:min-h-[200px]"
           >
-            <div className="col-span-2 flex flex-col gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)]/75 p-3">
-              <div className="h-2 w-2/5 rounded-full bg-[var(--accent-lime)]/45" />
-              <div className="h-2 w-4/5 rounded-full bg-white/10" />
-              <div className="mt-1 flex items-end gap-1.5 pt-2">
-                <span className="h-4 flex-1 rounded-sm bg-white/10" />
-                <span className="h-7 flex-1 rounded-sm bg-white/15" />
-                <span className="h-5 flex-1 rounded-sm bg-[var(--accent-lime)]/30" />
-                <span className="h-9 flex-1 rounded-sm bg-[var(--accent-lime)]/55" />
+            <Image
+              src={project.coverImage.src}
+              alt={project.coverImage.alt}
+              fill
+              sizes={
+                featuredWide
+                  ? "(max-width: 768px) 100vw, 40vw"
+                  : "(max-width: 768px) 100vw, 50vw"
+              }
+              quality={75}
+              className={
+                project.coverImage.fit === "contain"
+                  ? "object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+                  : "object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+              }
+            />
+          </Link>
+        ) : (
+          <Link
+            href={`/projects/${project.slug}`}
+            aria-label={`Open ${project.title} case study`}
+            className="bg-arch-grid relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl border border-dashed border-[var(--border-strong)] p-4 transition-colors group-hover:border-[var(--accent-lime-border)] md:h-full md:min-h-[200px]"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                <ImageIcon
+                  className="h-3 w-3 shrink-0 text-[var(--accent-lime)]"
+                  aria-hidden="true"
+                />
+                Screenshot placeholder
+              </span>
+              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                {project.index}
+              </span>
+            </div>
+
+            {/* Original minimalist wireframe geometry */}
+            <div
+              aria-hidden="true"
+              className="my-auto grid grid-cols-3 gap-2 py-4"
+            >
+              <div className="col-span-2 flex flex-col gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)]/75 p-3">
+                <div className="h-2 w-2/5 rounded-full bg-[var(--accent-lime)]/45" />
+                <div className="h-2 w-4/5 rounded-full bg-white/10" />
+                <div className="mt-1 flex items-end gap-1.5 pt-2">
+                  <span className="h-4 flex-1 rounded-sm bg-white/10" />
+                  <span className="h-7 flex-1 rounded-sm bg-white/15" />
+                  <span className="h-5 flex-1 rounded-sm bg-[var(--accent-lime)]/30" />
+                  <span className="h-9 flex-1 rounded-sm bg-[var(--accent-lime)]/55" />
+                </div>
+              </div>
+              <div className="flex flex-col gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)]/75 p-3">
+                <div className="h-2 w-2/3 rounded-full bg-white/15" />
+                <div className="h-5 rounded border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
+                <div className="h-5 rounded border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
               </div>
             </div>
-            <div className="flex flex-col gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-card)]/75 p-3">
-              <div className="h-2 w-2/3 rounded-full bg-white/15" />
-              <div className="h-5 rounded border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
-              <div className="h-5 rounded border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
-            </div>
-          </div>
 
-          <p className="truncate font-mono text-[11px] text-[var(--text-muted)]">
-            {project.previewLabel}
-          </p>
-        </Link>
+            <p className="truncate font-mono text-[11px] text-[var(--text-muted)]">
+              {project.previewLabel}
+            </p>
+          </Link>
+        )}
       </div>
 
       {/* Card body */}

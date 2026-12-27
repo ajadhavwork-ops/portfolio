@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -48,6 +49,7 @@ export default async function ProjectCaseStudyPage({
   const project = PROJECTS[projectIndex];
   const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
   const isDraftTeam = project.roleNeedsConfirmation;
+  const hasRealGallery = project.screenshotSlots.some((slot) => Boolean(slot.src));
 
   const doneModules = project.overviewPoints.filter(
     (point) => point.moduleStatus === "done"
@@ -167,50 +169,68 @@ export default async function ProjectCaseStudyPage({
             </div>
           </dl>
 
-          {/* Hero placeholder screenshot frame */}
+          {/* Hero cover image or placeholder screenshot frame */}
           <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-6">
-            <div className="bg-arch-grid relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-void)] p-5 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
-                  <ImageIcon
-                    className="h-3.5 w-3.5 text-[var(--accent-lime)]"
-                    aria-hidden="true"
-                  />
-                  Screenshot placeholder
-                </span>
-                <span className="font-mono text-xs text-[var(--text-muted)]">
-                  {project.index} / 0{PROJECTS.length}
-                </span>
+            {project.coverImage ? (
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[#eef4fb] sm:aspect-[16/10] sm:max-h-[600px]">
+                <Image
+                  src={project.coverImage.src}
+                  alt={project.coverImage.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1152px) 92vw, 1080px"
+                  quality={75}
+                  priority
+                  className={
+                    project.coverImage.fit === "contain"
+                      ? "object-contain p-2 sm:p-4"
+                      : "object-cover object-top"
+                  }
+                />
               </div>
+            ) : (
+              <div className="bg-arch-grid relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-void)] p-5 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">
+                    <ImageIcon
+                      className="h-3.5 w-3.5 text-[var(--accent-lime)]"
+                      aria-hidden="true"
+                    />
+                    Screenshot placeholder
+                  </span>
+                  <span className="font-mono text-xs text-[var(--text-muted)]">
+                    {project.index} / 0{PROJECTS.length}
+                  </span>
+                </div>
 
-              <div
-                aria-hidden="true"
-                className="my-auto grid grid-cols-1 gap-3 py-6 sm:grid-cols-3 sm:gap-4"
-              >
-                <div className="flex flex-col gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)]/75 p-4 sm:col-span-2">
-                  <div className="h-2.5 w-1/3 rounded-full bg-[var(--accent-lime)]/45" />
-                  <div className="h-2 w-3/4 rounded-full bg-white/10" />
-                  <div className="mt-2 flex h-20 items-end gap-2 sm:h-28">
-                    <span className="h-1/3 flex-1 rounded bg-white/10" />
-                    <span className="h-2/3 flex-1 rounded bg-white/15" />
-                    <span className="h-1/2 flex-1 rounded bg-[var(--accent-lime)]/30" />
-                    <span className="h-full flex-1 rounded bg-[var(--accent-lime)]/55" />
-                    <span className="h-3/5 flex-1 rounded bg-white/10" />
-                    <span className="h-4/5 flex-1 rounded bg-white/15" />
+                <div
+                  aria-hidden="true"
+                  className="my-auto grid grid-cols-1 gap-3 py-6 sm:grid-cols-3 sm:gap-4"
+                >
+                  <div className="flex flex-col gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)]/75 p-4 sm:col-span-2">
+                    <div className="h-2.5 w-1/3 rounded-full bg-[var(--accent-lime)]/45" />
+                    <div className="h-2 w-3/4 rounded-full bg-white/10" />
+                    <div className="mt-2 flex h-20 items-end gap-2 sm:h-28">
+                      <span className="h-1/3 flex-1 rounded bg-white/10" />
+                      <span className="h-2/3 flex-1 rounded bg-white/15" />
+                      <span className="h-1/2 flex-1 rounded bg-[var(--accent-lime)]/30" />
+                      <span className="h-full flex-1 rounded bg-[var(--accent-lime)]/55" />
+                      <span className="h-3/5 flex-1 rounded bg-white/10" />
+                      <span className="h-4/5 flex-1 rounded bg-white/15" />
+                    </div>
+                  </div>
+                  <div className="hidden flex-col gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)]/75 p-4 sm:flex">
+                    <div className="h-2.5 w-2/3 rounded-full bg-white/15" />
+                    <div className="h-10 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
+                    <div className="h-10 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
+                    <div className="h-10 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
                   </div>
                 </div>
-                <div className="hidden flex-col gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)]/75 p-4 sm:flex">
-                  <div className="h-2.5 w-2/3 rounded-full bg-white/15" />
-                  <div className="h-10 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
-                  <div className="h-10 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
-                  <div className="h-10 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-void)]" />
-                </div>
-              </div>
 
-              <p className="font-mono text-xs text-[var(--text-muted)]">
-                {project.previewLabel}
-              </p>
-            </div>
+                <p className="font-mono text-xs text-[var(--text-muted)]">
+                  {project.previewLabel}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -332,7 +352,7 @@ export default async function ProjectCaseStudyPage({
         </div>
       </section>
 
-      {/* Screenshot Placeholder Gallery */}
+      {/* Screenshot Gallery */}
       <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-void)] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
           <p className="font-mono text-xs tracking-wide text-[var(--accent-lime)]">
@@ -340,29 +360,71 @@ export default async function ProjectCaseStudyPage({
             gallery
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-            Screenshot placeholders
+            {hasRealGallery ? "Project screenshots" : "Screenshot placeholders"}
           </h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div
+            className={`mt-8 grid grid-cols-1 gap-5 ${
+              project.screenshotSlots.length === 4
+                ? "md:grid-cols-2 lg:gap-6"
+                : "md:grid-cols-3"
+            }`}
+          >
             {project.screenshotSlots.map((slot, idx) => (
               <figure
                 key={slot.label}
                 className="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-card)]"
               >
-                <div className="bg-arch-grid flex aspect-[16/10] flex-col items-center justify-center gap-2 border-b border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 text-center">
-                  <ImageIcon
-                    className="h-5 w-5 text-[var(--accent-lime)]"
-                    aria-hidden="true"
-                  />
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                    Slot 0{idx + 1} &middot; Placeholder
-                  </span>
-                </div>
-                <figcaption className="p-4">
-                  <p className="text-sm font-semibold text-[var(--text-primary)]">
-                    {slot.label}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {slot.src ? (
+                  <a
+                    href={slot.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open full-size screenshot: ${slot.label}`}
+                    className="group relative block aspect-[16/9] w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                  >
+                    <Image
+                      src={slot.src}
+                      alt={slot.alt ?? slot.label}
+                      fill
+                      sizes={
+                        project.screenshotSlots.length === 4
+                          ? "(max-width: 768px) 100vw, 50vw"
+                          : "(max-width: 768px) 100vw, 33vw"
+                      }
+                      quality={75}
+                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </a>
+                ) : (
+                  <div className="bg-arch-grid flex aspect-[16/10] flex-col items-center justify-center gap-2 border-b border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 text-center">
+                    <ImageIcon
+                      className="h-5 w-5 text-[var(--accent-lime)]"
+                      aria-hidden="true"
+                    />
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                      Slot 0{idx + 1} &middot; Placeholder
+                    </span>
+                  </div>
+                )}
+                <figcaption className="flex flex-col gap-2 p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">
+                      {slot.label}
+                    </p>
+                    {slot.src && (
+                      <a
+                        href={slot.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-[var(--accent-lime)] transition-colors hover:text-[var(--accent-lime-hover)]"
+                      >
+                        <span>Full size</span>
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                  <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
                     {slot.caption}
                   </p>
                 </figcaption>
